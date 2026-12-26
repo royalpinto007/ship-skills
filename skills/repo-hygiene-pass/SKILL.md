@@ -2,7 +2,7 @@
 name: repo-hygiene-pass
 description: "When a repo is missing the standard github-ready files. Triggers: 'repo hygiene', 'add contributing/license/templates', 'make it github-ready', 'issue and PR templates'. Adds LICENSE, CONTRIBUTING, code of conduct, issue and PR templates, gitignore, and editorconfig."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Repo Hygiene Pass
@@ -25,6 +25,10 @@ Read `.agents/ship.md`.
 ## Rules
 
 Tailor each to the repo, do not paste generic boilerplate. A CONTRIBUTING that says "run npm test" for a Python repo signals the opposite of care.
+
+## Verify before handoff
+
+Check issue and PR template paths, support links and badge targets. Keep private project names and internal escalation contacts out of public templates.
 
 ## Done when
 

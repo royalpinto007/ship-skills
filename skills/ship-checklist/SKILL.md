@@ -2,7 +2,7 @@
 name: ship-checklist
 description: "When the user wants to know what is left before a repo is shippable, or wants the ship sequence. Triggers: 'is this ready to ship', 'ship checklist', 'what is missing before release'. Audits the repo against a shippable bar and sequences the other ship-skills."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Ship Checklist
@@ -25,4 +25,8 @@ Read `.agents/ship.md` (run `ship-context` first if it is missing).
 
 ## Output
 
-A short checklist with each item marked done or missing, and the ordered list of ship-skills to run to close the gaps. Do not fix everything at once; propose the sequence and start at the top.
+Return a table of gate, status (pass, fail, unverified, N/A), observed evidence and next skill. Explain exclusions. Block release on failed or unknown required gates. Separate optional polish. For audit requests stop after reporting.
+
+## Verify before handoff
+
+For a docs-only repo, check examples and links. For a service, require health, migration compatibility and rollback evidence. For packages, test the built artifact. Report the commit tested and the first blocker.

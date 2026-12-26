@@ -2,7 +2,7 @@
 name: readme-that-converts
 description: "When a repo's README does not sell or explain the project in its first screen. Triggers: 'improve the README', 'README as landing page', 'my readme is weak', 'readme that converts'. Rewrites the top of the README to say what, why, and how fast, with badges and a demo slot."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # README That Converts
@@ -24,6 +24,10 @@ Read `.agents/ship.md`.
 ## Then
 
 Usage, options, how it works, contributing, license. Be honest about scope and limitations; overclaiming loses trust fast.
+
+## Verify before handoff
+
+Follow the first example verbatim as a new user. Show expected output, prerequisites and one common recovery step. Link every performance claim to a reproducible measurement.
 
 ## Done when
 

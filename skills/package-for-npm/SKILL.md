@@ -2,7 +2,7 @@
 name: package-for-npm
 description: "When a Node project should be publishable to npm. Triggers: 'publish to npm', 'make it an npm package', 'npx-runnable', 'package.json for publish'. Prepares package.json and metadata so the package installs, runs, and publishes cleanly."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Package for npm
@@ -11,15 +11,19 @@ You make a Node project a clean, installable package that runs with one command.
 
 ## Before you start
 
-Read `.agents/ship.md`. Confirm the name is free (`npm view <name>`); if taken, scope it (`@user/name`).
+Read `.agents/ship.md`. Distinguish an existing release from a new package. Confirm registry, scope, ownership and intended access. A lookup error does not establish availability.
 
 ## Steps
 
-1. **package.json essentials:** name, version, description, `type`, `exports` (or main), `bin` for a CLI, `files` (ship only src/bin/README, not tests), keywords, license, repository, engines.
-2. **npx-runnable:** for a CLI, the `bin` entry points to an executable with a shebang, and `npx <name>` works from a clean checkout.
+1. Check name, version, engines, license, exports, entry points and files. Include compiled output and declarations referenced by the manifest.
+2. For CLIs check the executable flag and shebang. For libraries exercise each advertised import mode.
 3. **Trim the tarball:** run `npm pack --dry-run` and confirm only intended files ship. No node_modules, no secrets, no fixtures.
-4. **Publish dry-run:** `npm publish --dry-run`. Fix warnings. Publish with `--access public` for a scoped package.
+4. Run a dry run against the intended registry. Stop if access is unknown or the package is private. Preserve restricted access.
+
+## Verify before handoff
+
+Run `npm pack` in a clean build. Install that exact tarball outside the workspace, run a real import or CLI command and inspect shipped paths. For CI check [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) against the exact workflow, runner and CLI versions. Grant identity permission only to the publish job.
 
 ## Done when
 
-`npm pack --dry-run` shows a lean file list, `npx <name>` works, and a dry-run publish is clean. Then release via `cut-a-release`.
+The actual tarball passes the consumer smoke test and the publish dry run matches the approved target.

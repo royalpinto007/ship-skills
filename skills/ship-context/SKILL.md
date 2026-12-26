@@ -2,7 +2,7 @@
 name: ship-context
 description: "When starting to make a repo shippable, or before any other ship-skill. Triggers: 'ship this', 'make it production ready', 'prepare to release', 'ship-context'. Detects the repo's stack and records it in .agents/ship.md so every other ship-skill reuses it."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Ship Context
@@ -22,6 +22,10 @@ Inspect the repo, do not guess:
 ## Write .agents/ship.md
 
 Record the above plus: project name, one-line what-it-does, license (or "unlicensed, pick one"), and the intended audience. Keep it short and factual; other skills read it verbatim.
+
+## Verify before handoff
+
+Record the commit, workspace paths, lockfile owner, runtime constraints and exact commands from CI. Preserve maintainer notes. Redact secret values and refresh stale facts when manifests change.
 
 ## Done when
 

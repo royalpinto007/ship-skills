@@ -2,7 +2,7 @@
 name: write-a-changelog
 description: "When a repo has no changelog or an outdated one. Triggers: 'add a changelog', 'CHANGELOG.md', 'keep a changelog', 'release notes'. Adds a Keep a Changelog file and keeps an Unreleased section current."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Write a Changelog
@@ -19,6 +19,10 @@ Read `.agents/ship.md`.
 2. **Seed from git history** if starting fresh, but write for humans: group by what a user cares about, not raw commits.
 3. **Keep Unreleased current** as you work, so cutting a release is just renaming the section to the version and date.
 4. Link versions to their diff or compare URLs.
+
+## Verify before handoff
+
+Compare the last released tag to the candidate commit. Give breaking changes an old-to-new example and migration path. Keep unreleased items out of published notes.
 
 ## Done when
 

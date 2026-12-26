@@ -2,7 +2,7 @@
 name: set-up-ci
 description: "When a repo has no CI or the user wants tests to run automatically. Triggers: 'set up CI', 'add GitHub Actions', 'run tests on PR', 'CI badge'. Adds a CI workflow that runs tests and lint on every push and PR, with a status badge."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Set Up CI
@@ -19,6 +19,10 @@ Read `.agents/ship.md` for the stack, package manager, and test command.
 2. **Keep it fast and honest:** cache deps, run on push and pull_request, fail on any test or lint failure.
 3. **Add the status badge** to the top of the README so a visitor sees the build is green.
 4. **Trigger a run** and confirm it passes. A red badge is worse than none.
+
+## Verify before handoff
+
+Give pull requests read-only contents access and no deployment credentials. Pin third-party actions by full commit. Verify a failing fixture fails CI and a fix passes. Confirm required checks still run for docs-only changes.
 
 ## Done when
 
