@@ -11,3 +11,5 @@ tells you which skills to run, in order.
 Principle every skill inherits: a stranger should be able to trust it, run it in one command, and
 see it is maintained. Never ship secrets, never overclaim in the README, and make "green" mean
 the tests actually ran.
+
+Keep audits read-only. Confirm version, visibility and destination before triggering publication. Never commit private context files or secret values.
